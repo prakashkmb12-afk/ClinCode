@@ -1,0 +1,1 @@
+"""Framework-free ClinCode M1 domain contracts."""
