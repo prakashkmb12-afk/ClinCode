@@ -1,0 +1,29 @@
+﻿# Versioned abbreviation dictionary (FR-7). Case-sensitive keys.
+# expand: always safe to expand.
+# ambiguous: expanded ONLY when the entity's section names the meaning (Decision D6);
+#            otherwise left as-is and flagged.
+version: 1
+expand:
+  CHF: congestive heart failure
+  HFrEF: heart failure with reduced ejection fraction
+  HTN: hypertension
+  DM: diabetes mellitus
+  T2DM: type 2 diabetes mellitus
+  CKD: chronic kidney disease
+  COPD: chronic obstructive pulmonary disease
+  CAD: coronary artery disease
+  MI: myocardial infarction
+  AFib: atrial fibrillation
+  UTI: urinary tract infection
+  SOB: shortness of breath
+  DVT: deep vein thrombosis
+  CVA: cerebrovascular accident
+ambiguous:
+  MS:
+    medications: morphine sulfate
+    past medical history: multiple sclerosis
+  PE:
+    assessment and plan: pulmonary embolism
+    physical exam: physical examination
+  RA:
+    past medical history: rheumatoid arthritis

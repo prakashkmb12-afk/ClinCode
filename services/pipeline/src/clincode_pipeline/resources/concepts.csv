@@ -1,0 +1,15 @@
+concept_id,preferred_term,synonyms
+CC000001,heart failure,congestive heart failure|cardiac failure|heart failure with reduced ejection fraction
+CC000002,acute on chronic systolic heart failure,acute-on-chronic systolic heart failure
+CC000003,hypertension,high blood pressure
+CC000004,diabetes mellitus,diabetes|type 2 diabetes mellitus
+CC000005,chest pain,
+CC000006,pneumonia,
+CC000007,sepsis,
+CC000008,chronic kidney disease,
+CC000009,chronic obstructive pulmonary disease,
+CC000010,coronary artery disease,
+CC000011,myocardial infarction,heart attack
+CC000012,atrial fibrillation,
+CC000013,pulmonary embolism,
+CC000014,shortness of breath,dyspnea
