@@ -35,3 +35,88 @@ test:
 # DESTRUCTIVE: removes all Compose volumes, including local database/object-store data.
 reset:
 	$(COMPOSE) down -v
+
+# --- M2 targets ---
+# .RECIPEPREFIX applies only to rules written after it, so M1's tab-indented rules keep working.
+.RECIPEPREFIX = >
+PY ?= python
+M2_PATH := PYTHONPATH=ml/src:services/pipeline/src:.
+GOLD ?= data/annotation/gold.jsonl
+TRAIN ?= data/annotation/train.jsonl
+
+gold-check:
+> $(M2_PATH) $(PY) -m clincode_ml.data.gold $(GOLD) $(TRAIN)
+
+migrate:
+> $(M2_PATH) alembic upgrade head
+
+train-ner:
+> dvc repro train_ner export_ner
+
+train-assertion:
+> dvc repro train_assertion export_assertion
+
+eval-ner:
+> $(M2_PATH) $(PY) -m clincode_ml.evaluation.eval_ner $(GOLD)
+
+eval-assertion:
+> $(M2_PATH) $(PY) -m clincode_ml.evaluation.eval_assertion $(GOLD)
+
+run-chart:
+> $(M2_PATH) $(PY) -m clincode_pipeline.run_chart $(DOC)
+
+test-m2:
+> $(M2_PATH) pytest -q tests/m2/unit
+
+test-m2-int:
+> $(M2_PATH) pytest -q tests/m2/integration
+
+verify-m2:
+> $(M2_PATH) $(PY) scripts/verify_m2.py
+
+m2: gold-check test-m2 test-m2-int eval-ner eval-assertion verify-m2
+
+.PHONY: gold-check migrate train-ner train-assertion eval-ner \
+        eval-assertion run-chart test-m2 test-m2-int verify-m2 m2
+# --- M2 targets ---
+# .RECIPEPREFIX applies only to rules written after it, so M1's tab-indented rules keep working.
+.RECIPEPREFIX = >
+PY ?= python
+M2_PATH := PYTHONPATH=ml/src:services/pipeline/src:.
+GOLD ?= data/annotation/gold.jsonl
+TRAIN ?= data/annotation/train.jsonl
+
+gold-check:
+> $(M2_PATH) $(PY) -m clincode_ml.data.gold $(GOLD) $(TRAIN)
+
+migrate:
+> $(M2_PATH) alembic upgrade head
+
+train-ner:
+> dvc repro train_ner export_ner
+
+train-assertion:
+> dvc repro train_assertion export_assertion
+
+eval-ner:
+> $(M2_PATH) $(PY) -m clincode_ml.evaluation.eval_ner $(GOLD)
+
+eval-assertion:
+> $(M2_PATH) $(PY) -m clincode_ml.evaluation.eval_assertion $(GOLD)
+
+run-chart:
+> $(M2_PATH) $(PY) -m clincode_pipeline.run_chart $(DOC)
+
+test-m2:
+> $(M2_PATH) pytest -q tests/m2/unit
+
+test-m2-int:
+> $(M2_PATH) pytest -q tests/m2/integration
+
+verify-m2:
+> $(M2_PATH) $(PY) scripts/verify_m2.py
+
+m2: gold-check test-m2 test-m2-int eval-ner eval-assertion verify-m2
+
+.PHONY: gold-check migrate train-ner train-assertion eval-ner \
+        eval-assertion run-chart test-m2 test-m2-int verify-m2 m2
