@@ -1,0 +1,57 @@
+# Python and test/build output
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Secrets and local configuration
+.env
+.env.local
+.env.*
+!.env.example
+*.local.yml
+.dvc/config.local
+
+# Editors and operating systems
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Model artifacts and local experiment output
+*.pt
+*.pth
+*.h5
+*.onnx
+*.pkl
+*.joblib
+mlruns/
+mlartifacts/
+
+# Data is not committed as ordinary Git files. DVC pointer files remain trackable.
+data/raw/**
+!data/raw/**/
+!data/raw/**/.gitkeep
+data/interim/**
+!data/interim/**/
+!data/interim/**/.gitkeep
+data/processed/**
+!data/processed/**/
+!data/processed/**/.gitkeep
+!data/**/*.dvc
+
+# Local infrastructure data and logs
+docker-compose.override.yml
+*.log
+logs/
+minio-data/
+qdrant-storage/
+
+# PHI and exports: never commit
+*.phi.json
+exports/
