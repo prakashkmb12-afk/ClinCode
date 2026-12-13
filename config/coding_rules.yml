@@ -1,0 +1,25 @@
+# M1 development policy example only. Validate all rule semantics with coding experts.
+principal_diagnosis:
+  required: true
+  must_be_present_on_admission: true
+
+laterality:
+  required_prefixes: ["S", "M", "H"]
+  unspecified_suffixes: ["9"]
+  severity: warning
+
+excludes1:
+  severity: error
+  description: "Do not report a pair identified as Excludes1 by the selected code-set release."
+
+excludes2:
+  severity: info
+  description: "Both codes may be reportable when the source documentation supports both."
+
+sequencing:
+  manifestation_codes_never_principal: true
+  severity: error
+
+unspecified_code_ratio:
+  max_ratio: 0.25
+  severity: warning
