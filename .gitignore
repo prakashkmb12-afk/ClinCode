@@ -55,3 +55,5 @@ qdrant-storage/
 # PHI and exports: never commit
 *.phi.json
 exports/
+*.safetensors
+*.onnx.data
