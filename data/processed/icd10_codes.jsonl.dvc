@@ -1,0 +1,5 @@
+outs:
+- md5: 302b6b9b1011278403adc6758362eb7b
+  size: 38098598
+  hash: md5
+  path: icd10_codes.jsonl
