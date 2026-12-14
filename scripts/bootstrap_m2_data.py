@@ -51,7 +51,6 @@ def build_doc(doc_id: str, rng: random.Random) -> dict:
     m1, m2 = rng.sample(MEDICATIONS, 2)
     a1 = rng.choice(ANATOMY)
 
-    # Alternate clinical phrasing while keeping exact character boundaries
     segments = [
         ("HISTORY OF PRESENT ILLNESS\nAdmitted with ", None),
         (c1, ("condition", "present", "history of present illness")),
