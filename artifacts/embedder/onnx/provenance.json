@@ -1,0 +1,1 @@
+{"model": "BAAI/bge-small-en-v1.5", "pooling": "cls", "normalised": true, "onnx_parity_max_abs": 1.30385160446167e-07, "onnx_opset": 18, "dim": 384}
