@@ -23,3 +23,10 @@ ASSERTION_MODEL_DIR = os.getenv("ASSERTION_MODEL_DIR", "artifacts/assertion/onnx
 SCISPACY_MODEL = os.getenv("SCISPACY_MODEL", "en_ner_bc5cdr_md")
 INCLUDE_HISTORICAL = os.getenv("INCLUDE_HISTORICAL", "0") == "1"
 RUN_STATUS_OK = os.getenv("PIPELINE_RUN_STATUS_OK", "succeeded")
+
+# Milestone 3: Qdrant hybrid retrieval & ONNX cross-encoder reranking
+QDRANT_URL = os.getenv("QDRANT_URL", "http://localhost:6333")
+BM25_STATE = os.getenv("BM25_STATE", "artifacts/retrieval/bm25.json")
+RERANKER_MODEL_DIR = os.getenv("RERANKER_MODEL_DIR", "artifacts/reranker/onnx")
+RETRIEVE_TOP_K = int(os.getenv("RETRIEVE_TOP_K", "20"))  # FR-10: shortlist size
+RANK_TOP_N = int(os.getenv("RANK_TOP_N", "5"))          # FR-10: what the coder sees
