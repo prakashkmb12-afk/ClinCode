@@ -1,0 +1,16 @@
+# docker-compose.m2.yml - one-shot NLP runner layered on the M1 stack:
+#   docker compose -f docker-compose.yml -f docker-compose.m2.yml run --rm pipeline <document_id>
+# Assumes the M1 database service is named `postgres` - rename if yours differs.
+services:
+  pipeline:
+    build:
+      context: .
+      dockerfile: services/pipeline/Dockerfile
+    profiles: ["tools"]
+    depends_on: [postgres]
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-clincode}:${POSTGRES_PASSWORD:-clincode_dev_2026}@postgres:5432/${POSTGRES_DB:-clincode}
+      INCLUDE_HISTORICAL: ${INCLUDE_HISTORICAL:-0}
+      PIPELINE_RUN_STATUS_OK: ${PIPELINE_RUN_STATUS_OK:-succeeded}
+    volumes:
+      - ./artifacts:/app/artifacts:ro

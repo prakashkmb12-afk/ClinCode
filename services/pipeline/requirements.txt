@@ -1,0 +1,11 @@
+# CPU inference: no PyTorch needed.
+onnxruntime==1.20.1
+transformers==4.46.3
+tokenizers==0.20.3
+numpy==1.26.4
+pyyaml==6.0.2
+scikit-learn==1.5.2
+sqlalchemy==2.0.36
+psycopg[binary]==3.2.3
+loguru==0.7.3
+python-dotenv==1.0.1

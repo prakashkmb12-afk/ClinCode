@@ -1,0 +1,49 @@
+stages:
+  train_ner:
+    cmd: >-
+      PYTHONPATH=ml/src python -m clincode_ml.ner.train_ner
+      --train data/annotation/train.jsonl --gold data/annotation/gold.jsonl
+      --out artifacts/ner/model
+    deps:
+      - data/annotation/train.jsonl
+      - data/annotation/gold.jsonl
+      - ml/src/clincode_ml/ner
+      - ml/src/clincode_ml/labels.py
+    outs:
+      - artifacts/ner/model
+
+  export_ner:
+    cmd: >-
+      PYTHONPATH=ml/src python -m clincode_ml.ner.export_onnx
+      --model artifacts/ner/model
+      --out artifacts/ner/onnx --task token
+      --gold data/annotation/gold.jsonl
+    deps:
+      - artifacts/ner/model
+      - ml/src/clincode_ml/ner/export_onnx.py
+    outs:
+      - artifacts/ner/onnx
+
+  train_assertion:
+    cmd: >-
+      PYTHONPATH=ml/src python -m clincode_ml.assertion.train_assertion
+      --train data/annotation/train.jsonl --gold data/annotation/gold.jsonl
+      --out artifacts/assertion/model
+    deps:
+      - data/annotation/train.jsonl
+      - data/annotation/gold.jsonl
+      - ml/src/clincode_ml/assertion
+      - ml/src/clincode_ml/labels.py
+    outs:
+      - artifacts/assertion/model
+
+  export_assertion:
+    cmd: >-
+      PYTHONPATH=ml/src python -m clincode_ml.ner.export_onnx
+      --model artifacts/assertion/model --out artifacts/assertion/onnx --task sequence
+      --gold data/annotation/gold.jsonl
+    deps:
+      - artifacts/assertion/model
+      - ml/src/clincode_ml/ner/export_onnx.py
+    outs:
+      - artifacts/assertion/onnx
