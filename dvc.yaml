@@ -35,13 +35,6 @@ stages:
     - ml/src/clincode_ml/ner/export_onnx.py
     outs:
     - artifacts/assertion/onnx
-  prepare_icd10:
-    cmd: python -m clincode_ml.data.prepare_icd10 --raw data/raw/icd10cm --out data/processed
-    deps:
-    - ml/src/clincode_ml/data/prepare_icd10.py
-    - ml/src/clincode_ml/retrieval/hierarchy.py
-    outs:
-    - data/processed/icd10_codes.jsonl
   build_index:
     cmd: python -m clincode_ml.retrieval.build_index --codes data/processed/icd10_codes.jsonl
     deps:

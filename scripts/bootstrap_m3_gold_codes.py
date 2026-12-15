@@ -22,7 +22,7 @@ MENTION_TO_CODE = {
 
 EXTRA_CATALOG = [
     ("hyperlipidemia", "E78.5", "past medical history"),
-    ("migraine without aura", "G43.909", "history of present illness"),
+    ("migraine without aura", "G43.009", "history of present illness"),
     ("gastroesophageal reflux disease", "K21.9", "past medical history"),
     ("low back pain", "M54.50", "history of present illness"),
     ("acute kidney failure", "N17.9", "assessment and plan"),
