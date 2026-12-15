@@ -1,0 +1,1 @@
+{"base_model": "cross-encoder/ms-marco-MiniLM-L-6-v2", "rows": 1151, "positives": 128, "max_length": 256, "onnx_parity_max_abs": 2.1457672119140625e-06, "onnx_opset": 18}

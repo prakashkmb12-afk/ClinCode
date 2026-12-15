@@ -1,0 +1,24 @@
+name: ClinCode M3 Retrieval & Coding Rules CI
+
+on:
+  push:
+    branches: [main, "feature/m3-*"]
+  pull_request:
+
+jobs:
+  m3-unit-and-contracts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install M3 unit dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install pytest pyyaml numpy
+      - name: Run M3 unit tests (hierarchy, fusion, BM25, hard negatives, coding rules)
+        env:
+          PYTHONPATH: ml/src:services/pipeline/src:.
+        run: |
+          pytest -q tests/m3/unit
