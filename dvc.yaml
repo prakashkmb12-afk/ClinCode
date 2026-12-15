@@ -1,49 +1,81 @@
 stages:
   train_ner:
-    cmd: >-
-      PYTHONPATH=ml/src python -m clincode_ml.ner.train_ner
-      --train data/annotation/train.jsonl --gold data/annotation/gold.jsonl
-      --out artifacts/ner/model
+    cmd: PYTHONPATH=ml/src python -m clincode_ml.ner.train_ner --train data/annotation/train.jsonl
+      --gold data/annotation/gold.jsonl --out artifacts/ner/model
     deps:
-      - data/annotation/train.jsonl
-      - data/annotation/gold.jsonl
-      - ml/src/clincode_ml/ner
-      - ml/src/clincode_ml/labels.py
+    - data/annotation/train.jsonl
+    - data/annotation/gold.jsonl
+    - ml/src/clincode_ml/ner
+    - ml/src/clincode_ml/labels.py
     outs:
-      - artifacts/ner/model
-
+    - artifacts/ner/model
   export_ner:
-    cmd: >-
-      PYTHONPATH=ml/src python -m clincode_ml.ner.export_onnx
-      --model artifacts/ner/model
-      --out artifacts/ner/onnx --task token
-      --gold data/annotation/gold.jsonl
+    cmd: PYTHONPATH=ml/src python -m clincode_ml.ner.export_onnx --model artifacts/ner/model
+      --out artifacts/ner/onnx --task token --gold data/annotation/gold.jsonl
     deps:
-      - artifacts/ner/model
-      - ml/src/clincode_ml/ner/export_onnx.py
+    - artifacts/ner/model
+    - ml/src/clincode_ml/ner/export_onnx.py
     outs:
-      - artifacts/ner/onnx
-
+    - artifacts/ner/onnx
   train_assertion:
-    cmd: >-
-      PYTHONPATH=ml/src python -m clincode_ml.assertion.train_assertion
-      --train data/annotation/train.jsonl --gold data/annotation/gold.jsonl
-      --out artifacts/assertion/model
+    cmd: PYTHONPATH=ml/src python -m clincode_ml.assertion.train_assertion --train
+      data/annotation/train.jsonl --gold data/annotation/gold.jsonl --out artifacts/assertion/model
     deps:
-      - data/annotation/train.jsonl
-      - data/annotation/gold.jsonl
-      - ml/src/clincode_ml/assertion
-      - ml/src/clincode_ml/labels.py
+    - data/annotation/train.jsonl
+    - data/annotation/gold.jsonl
+    - ml/src/clincode_ml/assertion
+    - ml/src/clincode_ml/labels.py
     outs:
-      - artifacts/assertion/model
-
+    - artifacts/assertion/model
   export_assertion:
-    cmd: >-
-      PYTHONPATH=ml/src python -m clincode_ml.ner.export_onnx
-      --model artifacts/assertion/model --out artifacts/assertion/onnx --task sequence
-      --gold data/annotation/gold.jsonl
+    cmd: PYTHONPATH=ml/src python -m clincode_ml.ner.export_onnx --model artifacts/assertion/model
+      --out artifacts/assertion/onnx --task sequence --gold data/annotation/gold.jsonl
     deps:
-      - artifacts/assertion/model
-      - ml/src/clincode_ml/ner/export_onnx.py
+    - artifacts/assertion/model
+    - ml/src/clincode_ml/ner/export_onnx.py
     outs:
-      - artifacts/assertion/onnx
+    - artifacts/assertion/onnx
+  prepare_icd10:
+    cmd: python -m clincode_ml.data.prepare_icd10 --raw data/raw/icd10cm --out data/processed
+    deps:
+    - ml/src/clincode_ml/data/prepare_icd10.py
+    - ml/src/clincode_ml/retrieval/hierarchy.py
+    outs:
+    - data/processed/icd10_codes.jsonl
+  build_index:
+    cmd: python -m clincode_ml.retrieval.build_index --codes data/processed/icd10_codes.jsonl
+    deps:
+    - data/processed/icd10_codes.jsonl
+    - ml/src/clincode_ml/retrieval/build_index.py
+    - ml/src/clincode_ml/retrieval/embedder.py
+    - ml/src/clincode_ml/retrieval/sparse.py
+    params:
+    - retrieval
+    outs:
+    - artifacts/embedder/onnx/model.onnx
+    - artifacts/retrieval/bm25.json
+  train_reranker:
+    cmd: python -m clincode_ml.retrieval.train_reranker --gold data/annotation/gold_codes.jsonl
+    deps:
+    - data/annotation/gold_codes.jsonl
+    - data/processed/icd10_codes.jsonl
+    - ml/src/clincode_ml/retrieval/train_reranker.py
+    - ml/src/clincode_ml/retrieval/reranker.py
+    - ml/src/clincode_ml/retrieval/hard_negatives.py
+    params:
+    - reranker
+    outs:
+    - artifacts/reranker/onnx/model.onnx
+  eval_retrieval:
+    cmd: python -m clincode_ml.evaluation.eval_retrieval --gold data/annotation/gold_codes.jsonl
+    deps:
+    - data/annotation/gold_codes.jsonl
+    - data/processed/icd10_codes.jsonl
+    - artifacts/embedder/onnx/model.onnx
+    - artifacts/reranker/onnx/model.onnx
+    - artifacts/retrieval/bm25.json
+    - ml/src/clincode_ml/evaluation/eval_retrieval.py
+    - ml/src/clincode_ml/retrieval/rules.py
+    metrics:
+    - reports/m3_retrieval.json:
+        cache: false
